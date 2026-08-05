@@ -1,0 +1,402 @@
+/* ===========================
+   GENERAL
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    color:#333;
+}
+
+/* ===========================
+   NAVBAR
+=========================== */
+
+nav{
+    background:#1f2937;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+nav h2{
+    color:white;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:20px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:#38bdf8;
+}
+
+.employee-photo{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.search-box{
+    margin:20px 0;
+}
+
+.search-box input{
+    width:350px;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:15px;
+}
+/* ===========================
+   CONTAINER
+=========================== */
+
+.container{
+    width:90%;
+    margin:40px auto;
+}
+
+/* ===========================
+   LOGIN & REGISTER
+=========================== */
+
+.login-box{
+    width:400px;
+    margin:80px auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+.login-box h2{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+.form-group input,
+.form-group select{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+.btn{
+    width:100%;
+    padding:12px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.btn:hover{
+    background:#1d4ed8;
+}
+
+.btn-edit{
+    background:#22c55e;
+    color:white;
+    padding:8px 15px;
+    border-radius:5px;
+    text-decoration:none;
+}
+
+.btn-delete{
+    background:#ef4444;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.btn-view{
+    background:#3b82f6;
+    color:white;
+    padding:8px 15px;
+    border-radius:5px;
+    text-decoration:none;
+}
+
+.btn-small{
+    padding:7px 12px;
+}
+
+/* ===========================
+   TABLE
+=========================== */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+    background:white;
+}
+
+table th{
+    background:#1e3a8a;
+    color:white;
+    padding:12px;
+}
+
+table td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+    text-align:center;
+}
+
+table tr:hover{
+    background:#f1f5f9;
+}
+
+/* ===========================
+   PAGE HEADER
+=========================== */
+
+.page-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.page-header h2{
+    color:#1e293b;
+}
+
+/* ===========================
+   PROFILE
+=========================== */
+
+.profile-container{
+    width:70%;
+    margin:40px auto;
+}
+
+.profile-card{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.15);
+}
+
+.profile-image{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.profile-image img{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.profile-card h2{
+    text-align:center;
+}
+
+.profile-card p{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.profile-table{
+    width:100%;
+}
+
+.profile-table th{
+    width:30%;
+    text-align:left;
+}
+
+.profile-table td{
+    text-align:left;
+}
+
+/* ===========================
+   FORMS
+=========================== */
+
+.form-container{
+    width:700px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+.form-container h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.form-container input,
+.form-container select{
+    width:100%;
+    padding:10px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+/* ===========================
+   FLASH MESSAGES
+=========================== */
+
+.alert{
+    padding:12px;
+    margin-bottom:15px;
+    border-radius:5px;
+    color:white;
+}
+
+.success{
+    background:#16a34a;
+}
+
+.danger{
+    background:#dc2626;
+}
+
+.warning{
+    background:#d97706;
+}
+
+.info{
+    background:#2563eb;
+}
+
+/* ===========================
+   STATUS BADGES
+=========================== */
+
+.status{
+    padding:6px 10px;
+    border-radius:20px;
+    color:white;
+    font-size:14px;
+}
+
+.active{
+    background:#16a34a;
+}
+
+.inactive{
+    background:#ef4444;
+}
+
+/* ===========================
+   ROLE BADGES
+=========================== */
+
+.admin{
+    background:#dc2626;
+    color:white;
+    padding:5px 10px;
+    border-radius:15px;
+}
+
+.hr{
+    background:#2563eb;
+    color:white;
+    padding:5px 10px;
+    border-radius:15px;
+}
+
+.employee{
+    background:#16a34a;
+    color:white;
+    padding:5px 10px;
+    border-radius:15px;
+}
+
+/* ===========================
+   LINKS
+=========================== */
+
+a{
+    text-decoration:none;
+}
+
+.register-link{
+    text-align:center;
+    margin-top:15px;
+}
+
+.register-link a{
+    color:#2563eb;
+    font-weight:bold;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:768px){
+
+    .login-box,
+    .form-container{
+        width:95%;
+    }
+
+    .profile-container{
+        width:95%;
+    }
+
+    .page-header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    table{
+        font-size:12px;
+    }
+
+    nav{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+}

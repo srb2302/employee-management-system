@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1 class="page-title">
+        Admin Dashboard
+    </h1>
+
+    <!-- Dashboard Cards -->
+
+    <div class="dashboard-grid">
+
+        <div class="card">
+            <h3>Total Users</h3>
+            <h1>{{ total_users }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Total Employees</h3>
+            <h1>{{ total_employees }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Total HR</h3>
+            <h1>{{ total_hr }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Total Admins</h3>
+            <h1>{{ total_admins }}</h1>
+        </div>
+
+    </div>
+
+    <br>
+
+    <!-- Quick Actions -->
+
+    <div class="actions">
+
+        <a href="{{ url_for('admin.create_hr') }}" class="btn">
+            + Create HR
+        </a>
+
+        <a href="{{ url_for('admin.create_employee') }}" class="btn">
+            + Create Employee
+        </a>
+
+        <a href="{{ url_for('admin.users') }}" class="btn">
+            Manage Users
+        </a>
+
+        <a href="{{ url_for('employee.employee_list') }}" class="btn">
+            Employees
+        </a>
+
+    </div>
+
+    <br><br>
+
+    <!-- Recent Users -->
+
+    <div class="table-container">
+
+        <h2>Recent Users</h2>
+
+        {% if recent_users %}
+
+        <table class="dashboard-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Role</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for user in recent_users %}
+
+                <tr>
+
+                    <td>{{ user.id }}</td>
+
+                    <td>{{ user.username }}</td>
+
+                    <td>{{ user.email }}</td>
+
+                    <td>
+
+                        {% if user.role == "Admin" %}
+
+                            <span class="badge badge-admin">
+                                Admin
+                            </span>
+
+                        {% elif user.role == "HR" %}
+
+                            <span class="badge badge-hr">
+                                HR
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge badge-employee">
+                                Employee
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+            <p>No users found.</p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

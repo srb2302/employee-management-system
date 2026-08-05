@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>Dashboard</h1>
+
+    <h3>
+        Welcome,
+        {{ session["username"] }}
+    </h3>
+
+    <br>
+
+    <div class="dashboard-grid">
+
+        <div class="card">
+            <h3>My Role</h3>
+            <h2>{{ session["role"] }}</h2>
+        </div>
+
+        {% if session["role"] == "HR" %}
+
+        <div class="card">
+            <h3>Total Employees</h3>
+            <h2>{{ employees|length }}</h2>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <br>
+
+    {% if session["role"] == "HR" %}
+
+    <div class="actions">
+
+        <a href="{{ url_for('admin.create_employee') }}"
+           class="btn">
+            Add Employee
+        </a>
+
+        <a href="{{ url_for('employee.employee_list') }}"
+           class="btn">
+            Employee List
+        </a>
+
+    </div>
+
+    <br><br>
+
+    <h2>Recent Employees</h2>
+
+    <table class="dashboard-table">
+
+        <thead>
+
+            <tr>
+
+                <th>Employee ID</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Status</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for employee in employees %}
+
+            <tr>
+
+                <td>{{ employee.employee_id }}</td>
+
+                <td>{{ employee.name }}</td>
+
+                <td>{{ employee.department }}</td>
+
+                <td>{{ employee.status }}</td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+    <div class="card">
+
+        <h2>Employee Dashboard</h2>
+
+        <p>
+            Welcome to the Employee Management System.
+        </p>
+
+        <br>
+
+        <a href="{{ url_for('employee.profile') }}"
+           class="btn">
+
+            My Profile
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

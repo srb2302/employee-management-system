@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}Users{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="page-header">
+
+        <h2>User Management</h2>
+
+        <div>
+
+            <a href="{{ url_for('admin.create_hr') }}" class="btn">
+                + Create HR
+            </a>
+
+            <a href="{{ url_for('admin.create_employee') }}" class="btn">
+                + Create Employee
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Flash Messages -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            {% for category, message in messages %}
+
+                <div class="alert {{ category }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    {% if users %}
+
+    <table class="user-table">
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Change Role</th>
+                <th>Delete</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for user in users %}
+
+            <tr>
+
+                <td>{{ user.id }}</td>
+
+                <td>{{ user.username }}</td>
+
+                <td>{{ user.email }}</td>
+
+                <td>
+
+                    {% if user.role == "Admin" %}
+
+                        <span class="badge admin">
+                            Admin
+                        </span>
+
+                    {% elif user.role == "HR" %}
+
+                        <span class="badge hr">
+                            HR
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge employee">
+                            Employee
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    {% if user.id != session["user_id"] %}
+
+                        <a href="{{ url_for('admin.change_role', user_id=user.id) }}"
+                           class="btn-edit">
+
+                            Change Role
+
+                        </a>
+
+                    {% else %}
+
+                        <span style="color:green;">
+                            Current User
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    {% if user.id != session["user_id"] %}
+
+                    <form
+                        action="{{ url_for('admin.delete_user', user_id=user.id) }}"
+                        method="POST"
+                        onsubmit="return confirm('Delete this user?');">
+
+                        <button type="submit" class="btn-delete">
+
+                            Delete
+
+                        </button>
+
+                    </form>
+
+                    {% else %}
+
+                        <span style="color:red;">
+                            Protected
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+        <h3>No Users Found</h3>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

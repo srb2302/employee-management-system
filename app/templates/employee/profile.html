@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}Employee Profile{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    {% if employee %}
+
+    <div class="profile-card">
+
+        <div class="profile-header">
+
+            <img
+                src="{{ url_for('static', filename='uploads/' ~ employee.photo) }}"
+                alt="Profile"
+                class="profile-image">
+
+            <h2>{{ employee.name }}</h2>
+
+            <h4>{{ employee.position }}</h4>
+
+            {% if employee.status == "Active" %}
+
+                <span class="badge active">
+                    Active
+                </span>
+
+            {% else %}
+
+                <span class="badge inactive">
+                    Inactive
+                </span>
+
+            {% endif %}
+
+        </div>
+
+        <hr>
+
+        <table class="profile-table">
+
+            <tr>
+                <th>Employee ID</th>
+                <td>{{ employee.employee_id }}</td>
+            </tr>
+
+            <tr>
+                <th>Username</th>
+                <td>{{ employee.user.username }}</td>
+            </tr>
+
+            <tr>
+                <th>Email</th>
+                <td>{{ employee.user.email }}</td>
+            </tr>
+
+            <tr>
+                <th>Department</th>
+                <td>{{ employee.department }}</td>
+            </tr>
+
+            <tr>
+                <th>Position</th>
+                <td>{{ employee.position }}</td>
+            </tr>
+
+            <tr>
+                <th>Phone</th>
+                <td>{{ employee.phone }}</td>
+            </tr>
+
+            <tr>
+                <th>Salary</th>
+                <td>₹ {{ employee.salary }}</td>
+            </tr>
+
+            <tr>
+                <th>Joining Date</th>
+                <td>{{ employee.joining_date }}</td>
+            </tr>
+
+            <tr>
+                <th>Role</th>
+                <td>{{ employee.user.role }}</td>
+            </tr>
+
+        </table>
+
+        <br>
+
+        {% if session["role"] in ["Admin","HR"] %}
+
+        <a
+            href="{{ url_for('employee.edit_employee', employee_id=employee.id) }}"
+            class="btn">
+
+            Edit Employee
+
+        </a>
+
+        {% endif %}
+
+        <a
+            href="{{ url_for('employee.employee_list') }}"
+            class="btn-cancel">
+
+            Back
+
+        </a>
+
+    </div>
+
+    {% else %}
+
+    <div class="profile-card">
+
+        <h2>No Employee Profile Found</h2>
+
+        <p>
+            This account is not linked with an employee profile.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
